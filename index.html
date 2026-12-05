@@ -141,7 +141,7 @@ textarea.inp{height:auto;min-height:76px;padding:11px 14px;resize:vertical;line-
 .lbl .nm span{display:inline-block;width:20px;height:20px;border-radius:6px;background:var(--ink);color:#fff;text-align:center;line-height:20px;margin-right:4px;font-size:12px}
 .nf{border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;line-height:1.35}
 .nf .hd{background:var(--ink);color:#fff;padding:5px 7px}
-.nf .hd b{font-size:12.5px;display:block}
+.nf .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:4px}.nf .hd b{font-size:13px;line-height:1.2}.nf .hd .tt{text-align:right;line-height:1.25}.nf .hd .tt small{display:block}.nf .hd .tt strong{font-size:13px;font-weight:800;border-radius:4px;padding:0 2px}.nf .hd .tt strong.hl{color:var(--ink)}.nf .ch{display:flex;justify-content:space-between;gap:6px;font-size:9.5px;color:var(--sub);padding:3px 7px;border-bottom:1.5px solid var(--ink);line-height:1.25}.nf .ch span:last-child{text-align:right;max-width:58%}
 .nf .hd small{font-size:10.5px;opacity:.85}
 .nf .kc{padding:5px 7px;border-bottom:1.5px solid var(--ink);font-weight:700;display:flex;justify-content:space-between}
 .nf .r{display:flex;justify-content:space-between;gap:4px;padding:3px 7px;border-bottom:1px solid #D5D9DF}
@@ -360,7 +360,7 @@ nav.tabs button.on:before{content:'';position:absolute;top:3px;left:50%;transfor
 const IMG='img/squirrel.png';
 const BUDDY='토리';
 const KEY='chaenggyeoeat_v1';
-const DV={sodium:2000,carb:324,sugar:100,fat:54,sat:15,protein:55};
+const DV={sodium:2000,carb:324,sugar:100,fat:54,sat:15,chol:300,protein:55};
 const WD=['일','월','화','수','목','금','토'];
 const DAYS7=['월','화','수','목','금','토','일'];
 
@@ -447,11 +447,11 @@ const IMPROVE=['야식','배달·외식','가당음료','과음','아침 결식'
 const GOAL_EX=['평일 밤 9시 이후에는 야식 먹지 않기','가당음료 대신 물이나 탄산수 마시기','배달 주문 때 밥은 반 공기만 먹기','회식 때 소주 5잔 넘기지 않기','점심 먹고 10분 걷기','엘리베이터 대신 계단 이용하기'];
 
 const PAIRS={
-eval:{title:'도시락',a:{name:'제육볶음 도시락',size:'450g',kcal:870,sodium:1250,carb:118,sugar:21,fat:29,sat:9,protein:32},b:{name:'닭가슴살 채소 도시락',size:'380g',kcal:540,sodium:1320,carb:72,sugar:9,fat:13,sat:3,protein:34},best:'b',why:'B는 나트륨이 조금 더 많지만 열량이 330kcal, 당류가 12g 적어요. 국물·소스를 남기면 나트륨도 줄일 수 있어요.'},
-p1:{title:'음료',a:{name:'과일맛 탄산음료',size:'500mL',kcal:225,sodium:25,carb:56,sugar:55,fat:0,sat:0,protein:0},b:{name:'무가당 탄산수',size:'500mL',kcal:0,sodium:10,carb:0,sugar:0,fat:0,sat:0,protein:0},best:'b',why:'탄산음료 한 병의 당류가 하루 기준치의 절반을 넘어요. 탄산이 당길 땐 무가당 탄산수로 바꿔요.'},
-p2:{title:'삼각김밥',a:{name:'비빔 삼각김밥',size:'110g',kcal:190,sodium:480,carb:37,sugar:5,fat:3,sat:0.5,protein:5},b:{name:'참치마요 삼각김밥',size:'110g',kcal:235,sodium:540,carb:33,sugar:3,fat:9,sat:2,protein:6},best:'a',why:'A가 당류는 2g 많지만 열량·지방·나트륨이 더 적어요. 모든 항목이 다 낮은 제품은 드물어요. 차이가 큰 항목부터 봐요.'},
-p3:{title:'야식 간식',a:{name:'감자칩',size:'60g',kcal:330,sodium:390,carb:32,sugar:2,fat:21,sat:7,protein:4},b:{name:'구운 아몬드',size:'25g',kcal:150,sodium:5,carb:5,sugar:1,fat:13,sat:1,protein:5},best:'b',why:'아몬드도 지방이 적진 않지만 양이 작고 나트륨이 거의 없어요. 한 봉지가 한 번 먹는 양인지도 꼭 확인해요.'},
-p4:{title:'편의점 한 끼',a:{name:'닭가슴살 샐러드 (드레싱 포함)',size:'240g',kcal:310,sodium:820,carb:22,sugar:12,fat:15,sat:3,protein:24},b:{name:'햄치즈 샌드위치',size:'200g',kcal:520,sodium:1150,carb:52,sugar:9,fat:26,sat:11,protein:20},best:'a',why:'A의 당류는 대부분 드레싱에서 와요. 드레싱을 절반만 뿌리면 당류와 나트륨이 더 줄어요.'}
+eval:{title:'도시락',a:{name:'제육볶음 도시락',size:'450g',kcal:870,sodium:1250,carb:118,sugar:21,fat:29,sat:9,trans:0,chol:95,protein:32},b:{name:'닭가슴살 채소 도시락',size:'380g',kcal:540,sodium:1320,carb:72,sugar:9,fat:13,sat:3,trans:0,chol:80,protein:34},best:'b',why:'B는 나트륨이 조금 더 많지만 열량이 330kcal, 당류가 12g 적어요. 국물·소스를 남기면 나트륨도 줄일 수 있어요.'},
+p1:{title:'음료',a:{name:'과일맛 탄산음료',size:'500mL',kcal:225,sodium:25,carb:56,sugar:55,fat:0,sat:0,trans:0,chol:0,protein:0},b:{name:'무가당 탄산수',size:'500mL',kcal:0,sodium:10,carb:0,sugar:0,fat:0,sat:0,trans:0,chol:0,protein:0},best:'b',why:'탄산음료 한 병의 당류가 하루 기준치의 절반을 넘어요. 탄산이 당길 땐 무가당 탄산수로 바꿔요.'},
+p2:{title:'삼각김밥',a:{name:'비빔 삼각김밥',size:'110g',kcal:190,sodium:480,carb:37,sugar:5,fat:3,sat:0.5,trans:0,chol:5,protein:5},b:{name:'참치마요 삼각김밥',size:'110g',kcal:235,sodium:540,carb:33,sugar:3,fat:9,sat:2,trans:0,chol:15,protein:6},best:'a',why:'A가 당류는 2g 많지만 열량·지방·나트륨이 더 적어요. 모든 항목이 다 낮은 제품은 드물어요. 차이가 큰 항목부터 봐요.'},
+p3:{title:'야식 간식',a:{name:'감자칩',size:'60g',kcal:330,sodium:390,carb:32,sugar:2,fat:21,sat:7,trans:0,chol:0,protein:4},b:{name:'구운 아몬드',size:'25g',kcal:150,sodium:5,carb:5,sugar:1,fat:13,sat:1,trans:0,chol:0,protein:5},best:'b',why:'아몬드도 지방이 적진 않지만 양이 작고 나트륨이 거의 없어요. 한 봉지가 한 번 먹는 양인지도 꼭 확인해요.'},
+p4:{title:'편의점 한 끼',a:{name:'닭가슴살 샐러드 (드레싱 포함)',size:'240g',kcal:310,sodium:820,carb:22,sugar:12,fat:15,sat:3,trans:0,chol:60,protein:24},b:{name:'햄치즈 샌드위치',size:'200g',kcal:520,sodium:1150,carb:52,sugar:9,fat:26,sat:11,trans:0,chol:45,protein:20},best:'a',why:'A의 당류는 대부분 드레싱에서 와요. 드레싱을 절반만 뿌리면 당류와 나트륨이 더 줄어요.'}
 };
 const QS=[{k:'kcal',q:'열량이 더 낮은 제품은?'},{k:'sugar',q:'당류가 더 적은 제품은?'},{k:'sodium',q:'나트륨이 더 적은 제품은?'},{k:'best',q:'한 번 먹기에 더 나은 선택은?'}];
 
@@ -701,8 +701,9 @@ function saveSurvey(kind){S[kind]=Object.assign({},V.draft,{date:today()});save(
 function startQuiz(mode,from){V.quiz={mode,from,pairs:mode==='practice'?['p1','p2','p3','p4']:['eval'],pi:0,qi:0,picked:null,scores:[],done:false};V.sub='quiz';render();scrollTo(0,0)}
 function lowerOf(p,k){return p.a[k]<p.b[k]?'a':'b'}
 function label(x,p,side,hl,state){const v=p[side];const pct=k=>Math.round(v[k]/DV[k]*100);const H=k=>hl===k?'hl':'';
- return `<button class="lbl ${state}" ${V.quiz.picked?'disabled':''} onclick="pickAns('${side}')"><div class="nm"><span>${side.toUpperCase()}</span>${esc(v.name)}</div><div class="nf"><div class="hd"><b>영양정보</b><small>총 내용량 ${v.size}</small></div><div class="kc ${H('kcal')}"><span>열량</span><span>${num(v.kcal)}kcal</span></div>
- <div class="r ${H('sodium')}"><span>나트륨 ${num(v.sodium)}mg</span><b>${pct('sodium')}%</b></div><div class="r"><span>탄수화물 ${v.carb}g</span><b>${pct('carb')}%</b></div><div class="r s ${H('sugar')}"><span>당류 ${v.sugar}g</span><b>${pct('sugar')}%</b></div><div class="r"><span>지방 ${v.fat}g</span><b>${pct('fat')}%</b></div><div class="r s"><span>포화지방 ${v.sat}g</span><b>${pct('sat')}%</b></div><div class="r"><span>단백질 ${v.protein}g</span><b>${pct('protein')}%</b></div><div class="ft">1일 영양성분 기준치에 대한 비율</div></div></button>`}
+ return `<button class="lbl ${state}" ${V.quiz.picked?'disabled':''} onclick="pickAns('${side}')"><div class="nm"><span>${side.toUpperCase()}</span>${esc(v.name)}</div><div class="nf"><div class="hd"><b>영양정보</b><div class="tt"><small>총 내용량 ${v.size}</small><strong class="${H('kcal')}">${num(v.kcal)}kcal</strong></div></div>
+ <div class="ch"><span>총 내용량당</span><span>1일 영양성분 기준치에 대한 비율</span></div>
+ <div class="r ${H('sodium')}"><span><b>나트륨</b> ${num(v.sodium)}mg</span><b>${pct('sodium')}%</b></div><div class="r"><span><b>탄수화물</b> ${v.carb}g</span><b>${pct('carb')}%</b></div><div class="r s ${H('sugar')}"><span><b>당류</b> ${v.sugar}g</span><b>${pct('sugar')}%</b></div><div class="r"><span><b>지방</b> ${v.fat}g</span><b>${pct('fat')}%</b></div><div class="r s"><span><b>트랜스지방</b> ${v.trans}g</span><b></b></div><div class="r s"><span><b>포화지방</b> ${v.sat}g</span><b>${pct('sat')}%</b></div><div class="r"><span><b>콜레스테롤</b> ${v.chol}mg</span><b>${pct('chol')}%</b></div><div class="r"><span><b>단백질</b> ${v.protein}g</span><b>${pct('protein')}%</b></div><div class="ft">1일 영양성분 기준치에 대한 비율(%)은 2,000kcal 기준이므로 개인의 필요 열량에 따라 다를 수 있습니다.</div></div></button>`}
 function quizView(){
  const Q=V.quiz,np=Q.pairs.length;
  const mlabel={pre:'사전 점검',post:'사후 점검',practice:'비교 연습'}[Q.mode];
